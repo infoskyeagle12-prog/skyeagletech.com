@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%">
+    <rect width="100%" height="100%" fill="#070c14" rx="20"/>
+    <rect x="30" y="30" width="620" height="590" fill="#0c1322" rx="15" stroke="rgba(255,255,255,0.05)"/>
+    <text x="60" y="70" fill="#ffffff" font-family="Poppins" font-size="18" font-weight="bold">Retail POS Grid</text>
+    
+    <rect x="60" y="100" width="100" height="35" rx="18" fill="#00f0ff"/>
+    <text x="110" y="122" fill="#000" font-family="Poppins" font-size="11" font-weight="bold" text-anchor="middle">All Items</text>
+    
+    <rect x="175" y="100" width="100" height="35" rx="18" fill="rgba(255,255,255,0.05)"/>
+    <text x="225" y="122" fill="#a0aec0" font-family="Poppins" font-size="11" text-anchor="middle">SaaS Plugins</text>
+    
+    <rect x="290" y="100" width="100" height="35" rx="18" fill="rgba(255,255,255,0.05)"/>
+    <text x="340" y="122" fill="#a0aec0" font-family="Poppins" font-size="11" text-anchor="middle">Hardware</text>
+    
+    <rect x="60" y="160" width="165" height="130" rx="10" fill="#111c30"/>
+    <text x="80" y="230" fill="#fff" font-family="Poppins" font-size="12" font-weight="bold">Database Server</text>
+    <text x="80" y="260" fill="#00f0ff" font-family="Orbitron" font-size="14" font-weight="bold">$199.00</text>
+    
+    <rect x="245" y="160" width="165" height="130" rx="10" fill="#111c30"/>
+    <text x="265" y="230" fill="#fff" font-family="Poppins" font-size="12" font-weight="bold">API Setup Hook</text>
+    <text x="265" y="260" fill="#00f0ff" font-family="Orbitron" font-size="14" font-weight="bold">$49.00</text>
+    
+    <rect x="430" y="160" width="190" height="130" rx="10" fill="#111c30"/>
+    <text x="450" y="230" fill="#fff" font-family="Poppins" font-size="12" font-weight="bold">CRM Admin UI</text>
+    <text x="450" y="260" fill="#00f0ff" font-family="Orbitron" font-size="14" font-weight="bold">$89.00</text>
+    
+    <rect x="680" y="30" width="290" height="590" fill="#070a12" rx="15" stroke="rgba(0,240,255,0.2)"/>
+    <text x="710" y="70" fill="#ffffff" font-family="Poppins" font-size="18" font-weight="bold">Sales Cart</text>
+    
+    <rect x="700" y="100" width="250" height="50" rx="8" fill="#111827"/>
+    <text x="715" y="130" fill="#fff" font-family="Poppins" font-size="11">Database Server x1</text>
+    <text x="925" y="130" fill="#00f0ff" font-family="Poppins" font-size="11" text-anchor="end">$199</text>
+    
+    <rect x="700" y="160" width="250" height="50" rx="8" fill="#111827"/>
+    <text x="715" y="190" fill="#fff" font-family="Poppins" font-size="11">API Setup Hook x1</text>
+    <text x="925" y="190" fill="#00f0ff" font-family="Poppins" font-size="11" text-anchor="end">$49</text>
+    
+    <line x1="700" y1="420" x2="950" y2="420" stroke="rgba(255,255,255,0.1)"/>
+    <text x="710" y="450" fill="#8f9cae" font-family="Poppins" font-size="12">Subtotal:</text>
+    <text x="940" y="450" fill="#fff" font-family="Poppins" font-size="12" text-anchor="end">$248.00</text>
+    
+    <text x="710" y="485" fill="#8f9cae" font-family="Poppins" font-size="12">VAT (10%):</text>
+    <text x="940" y="485" fill="#fff" font-family="Poppins" font-size="12" text-anchor="end">$24.80</text>
+    
+    <text x="710" y="530" fill="#00f0ff" font-family="Orbitron" font-size="18" font-weight="bold">Total:</text>
+    <text x="940" y="530" fill="#00f0ff" font-family="Orbitron" font-size="18" font-weight="bold" text-anchor="end">$272.80</text>
+    
+    <rect x="700" y="560" width="250" height="40" rx="10" fill="#00f0ff"/>
+    <text x="825" y="585" fill="#000" font-family="Poppins" font-size="13" font-weight="bold" text-anchor="middle">COMPLETE ORDER</text>
+</svg>

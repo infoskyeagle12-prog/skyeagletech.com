@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPOS - Point-Of-Sale Terminal Software | SkyEagleTech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Background Elements -->
+    <div class="bg-container">
+        <div class="grid-overlay"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <!-- ===== ANIMATED CONTACT SIDEBAR ===== -->
+    <div class="contact-sidebar">
+        <a href="https://wa.me/923188791637?text=Hi!%20I%20want%20to%20discuss%20a%20project" class="contact-widget" target="_blank">
+            <div class="pulse-dot"></div>
+            <i class="fab fa-whatsapp"></i>
+            <div class="contact-info-text">
+                <span class="label">WhatsApp</span>
+                <span class="number">0318 8791637</span>
+            </div>
+        </a>
+        <a href="tel:+923184195665" class="contact-widget">
+            <div class="pulse-dot"></div>
+            <i class="fas fa-phone-alt"></i>
+            <div class="contact-info-text">
+                <span class="label">Call</span>
+                <span class="number">0318 4195665</span>
+            </div>
+        </a>
+        <a href="mailto:muhammadumairamir12@gmail.com" class="contact-widget">
+            <div class="pulse-dot"></div>
+            <i class="fas fa-envelope"></i>
+            <div class="contact-info-text">
+                <span class="label">Email</span>
+                <span class="number">Get In Touch</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+            <a href="index.html" class="logo" style="text-decoration: none;">WEBXPRO</a>
+            <div class="logo-subtitle">MUHAMMAD UMAIR & TEAM</div>
+        </div>
+        <div class="hamburger-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    
+    <header class="page-header hero-custom">
+        <h1>SkyPOS - Point-Of-Sale Terminal Software</h1>
+        <p>Run retail checkouts, scan barcode IDs, sync inventory automatically, and review transactions offline.</p>
+    </header>
+
+    <section class="subpage-section">
+        <!-- Dashboard Mockup -->
+        <div style="margin-bottom: 60px; text-align: center;">
+            <h2 class="experience-title" style="margin-bottom: 30px;">Product Interface Preview</h2>
+            <div style="display:inline-block; width:100%; max-width:800px;">
+                <svg viewBox="0 0 800 500" class="svg-mockup">
+    <rect x="0" y="0" width="800" height="30" fill="#1e1e24" />
+    <circle cx="15" cy="15" r="5" fill="#ef4444" />
+    <circle cx="30" cy="15" r="5" fill="#f59e0b" />
+    <circle cx="45" cy="15" r="5" fill="#10b981" />
+    <rect x="70" y="5" width="660" height="20" rx="10" fill="#2d3748" />
+    <text x="400" y="18" fill="#a0aec0" font-size="10" text-anchor="middle">https://skyeagletech.com/products/pos-checkout</text>
+    <rect x="0" y="30" width="220" height="470" fill="#0f172a" />
+    <text x="20" y="60" fill="#fff" font-size="12" font-family="Poppins" font-weight="bold">Sales Cart</text>
+    
+    <rect x="15" y="80" width="190" height="35" rx="5" fill="#1e293b" />
+    <text x="25" y="100" fill="#fff" font-size="10" font-family="Poppins">SaaS Subscription Package</text>
+    <text x="175" y="100" fill="#00f0ff" font-size="10" font-family="Poppins">$199</text>
+    
+    <rect x="15" y="125" width="190" height="35" rx="5" fill="#1e293b" />
+    <text x="25" y="145" fill="#fff" font-size="10" font-family="Poppins">Database Setup Setup</text>
+    <text x="175" y="145" fill="#00f0ff" font-size="10" font-family="Poppins">$49</text>
+
+    <text x="20" y="350" fill="#a0aec0" font-size="11" font-family="Poppins">Subtotal: $248</text>
+    <text x="20" y="370" fill="#a0aec0" font-size="11" font-family="Poppins">Tax (10%): $24.80</text>
+    <text x="20" y="400" fill="#00f0ff" font-size="16" font-family="Orbitron" font-weight="bold">Total: $272.80</text>
+    <rect x="15" y="420" width="190" height="35" rx="10" fill="linear-gradient(45deg, var(--primary), var(--secondary))" />
+    <rect x="15" y="420" width="190" height="35" rx="10" fill="#00f0ff" />
+    <text x="110" y="442" fill="#000" font-size="12" font-family="Poppins" text-anchor="middle" font-weight="bold">PAY NOW</text>
+
+    <rect x="240" y="50" width="530" height="420" rx="10" fill="#1e293b" stroke="rgba(255,255,255,0.05)" />
+    <text x="260" y="80" fill="#fff" font-size="14" font-family="Poppins" font-weight="600">Product Grid</text>
+    <!-- Product Grid Items -->
+    <rect x="260" y="110" width="145" height="100" rx="5" fill="#0f172a" />
+    <text x="270" y="170" fill="#fff" font-size="10" font-family="Poppins">SaaS Billing Tool</text>
+    <text x="270" y="190" fill="#00f0ff" font-size="10" font-family="Poppins">$199.00</text>
+
+    <rect x="420" y="110" width="145" height="100" rx="5" fill="#0f172a" />
+    <text x="430" y="170" fill="#fff" font-size="10" font-family="Poppins">API Setup</text>
+    <text x="430" y="190" fill="#00f0ff" font-size="10" font-family="Poppins">$49.00</text>
+
+    <rect x="580" y="110" width="170" height="100" rx="5" fill="#0f172a" />
+    <text x="590" y="170" fill="#fff" font-size="10" font-family="Poppins">CRM Server Plugin</text>
+    <text x="590" y="190" fill="#00f0ff" font-size="10" font-family="Poppins">$89.00</text>
+</svg>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <h2 class="experience-title">Key Core Features</h2>
+        <div class="services-grid" style="margin-bottom: 80px;">
+            
+                <div class="service-card" style="text-align: left;">
+                    <div class="service-icon" style="text-align: left;"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="service-title">Offline Receipt Sync</h3>
+                    <p class="service-desc">Keep ringing up sales even if internet drops. Invoices sync automatically when connected.</p>
+                </div>
+            
+                <div class="service-card" style="text-align: left;">
+                    <div class="service-icon" style="text-align: left;"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="service-title">Barcode scanner SDK</h3>
+                    <p class="service-desc">Fast reader scripts that process product barcodes in milliseconds.</p>
+                </div>
+            
+                <div class="service-card" style="text-align: left;">
+                    <div class="service-icon" style="text-align: left;"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="service-title">Low Inventory Alerts</h3>
+                    <p class="service-desc">Sends email notification triggers when stock quantities drop below critical thresholds.</p>
+                </div>
+            
+        </div>
+
+        <!-- Screenshots Gallery -->
+        <h2 class="experience-title">Viewport Mockups Gallery</h2>
+        <div class="screenshot-gallery" style="margin-bottom: 80px;">
+            <div class="screenshot-card">
+                <h4 style="color:var(--primary); margin-bottom: 10px;">Desktop Panel</h4>
+                <svg viewBox="0 0 200 120" style="background:#0f172a; border-radius:5px; width:100%; height:auto;">
+                    <rect x="10" y="10" width="180" height="100" fill="#1e293b" rx="2" />
+                    <rect x="20" y="20" width="40" height="8" fill="#ff00f7" rx="1" />
+                    <rect x="20" y="32" width="70" height="50" fill="rgba(0,240,255,0.1)" rx="2" />
+                </svg>
+            </div>
+            <div class="screenshot-card">
+                <h4 style="color:var(--secondary); margin-bottom: 10px;">Tablet Dashboard</h4>
+                <svg viewBox="0 0 160 120" style="background:#0f172a; border-radius:5px; width:100%; height:auto;">
+                    <rect x="20" y="10" width="120" height="100" fill="#1e293b" rx="5" />
+                    <rect x="30" y="20" width="100" height="8" fill="#ffd700" rx="1" />
+                </svg>
+            </div>
+            <div class="screenshot-card">
+                <h4 style="color:var(--accent); margin-bottom: 10px;">Mobile View</h4>
+                <svg viewBox="0 0 100 120" style="background:#0f172a; border-radius:5px; width:100%; height:auto;">
+                    <rect x="30" y="10" width="40" height="100" fill="#1e293b" rx="8" />
+                    <circle cx="50" cy="105" r="3" fill="#00f0ff" />
+                </svg>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 80px;">
+            <!-- System Requirements -->
+            <div style="flex: 1; min-width: 300px;">
+                <h2 class="experience-title" style="text-align: left; margin-bottom: 25px;">System Requirements</h2>
+                <ul class="requirement-list">
+                    
+                        <li>
+                            <span>Core Framework</span>
+                            <span class="value">Electron / React / Node-sqlite3</span>
+                        </li>
+                    
+                        <li>
+                            <span>Minimum Node</span>
+                            <span class="value">16.0+</span>
+                        </li>
+                    
+                        <li>
+                            <span>Supported DB</span>
+                            <span class="value">SQLite (offline) / PostgreSQL (cloud sync)</span>
+                        </li>
+                    
+                        <li>
+                            <span>Recommended RAM</span>
+                            <span class="value">4 GB+</span>
+                        </li>
+                    
+                        <li>
+                            <span>Recommended OS</span>
+                            <span class="value">Windows 10/11 / macOS 12+ / Linux</span>
+                        </li>
+                    
+                </ul>
+            </div>
+
+            <!-- Installation Guide -->
+            <div style="flex: 1; min-width: 300px;">
+                <h2 class="experience-title" style="text-align: left; margin-bottom: 25px;">Installation Commands</h2>
+                <p style="color: #aaa; margin-bottom: 15px;">Run the following scripts inside your system terminal setup:</p>
+                <pre class="codeblock"><code>git clone https://github.com/skyeagletech/sky-pos.git
+cd sky-pos
+npm install
+# Configure SQLite DB
+npm run db:init
+npm run electron:dev</code></pre>
+            </div>
+        </div>
+
+        <!-- Version History -->
+        <h2 class="experience-title" style="text-align: left;">Changelog & Version History</h2>
+        <div class="changelog-timeline" style="margin-bottom: 80px;">
+            
+                <div class="changelog-item">
+                    <div class="changelog-ver">v3.2.0</div>
+                    <div class="changelog-date">April 05, 2026</div>
+                    <div class="changelog-desc">Refactored SQL queries, integrated offline sqlite schema sync, and added barcode receipt design.</div>
+                </div>
+            
+                <div class="changelog-item">
+                    <div class="changelog-ver">v3.0.0</div>
+                    <div class="changelog-date">Dec 01, 2025</div>
+                    <div class="changelog-desc">Rebuilt checkout grid in React, reducing load delays under large inventory volumes.</div>
+                </div>
+            
+        </div>
+
+        <!-- FAQ Section -->
+        <h2 class="experience-title">Product FAQ</h2>
+        <div style="max-width: 800px; margin: 0 auto 80px;">
+            
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What barcode hardware does SkyPOS support?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        It integrates with standard USB/Bluetooth scanners acting as keyboard inputs.
+                    </div>
+                </div>
+            
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can we sync databases across multiple checkout terminals?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Yes, they sync to a centralized PostgreSQL server when active.
+                    </div>
+                </div>
+            
+        </div>
+
+        <!-- Download CTA -->
+        <div class="pricing-banner" style="margin-bottom: 80px;">
+            <h3>📥 Download Trial Version</h3>
+            <p>Get a fully-featured 14-day local trial key. Register your developer profile to trigger the download.</p>
+            <a href="#" class="btn btn-primary" style="margin-top: 20px;" data-open-modal="modal-product-pos">
+                <span>Register & Download <i class="fas fa-download"></i></span>
+            </a>
+        </div>
+
+        <!-- Support CTA -->
+        <div class="pricing-banner" style="background: rgba(255, 0, 247, 0.1); border-color: rgba(255, 0, 247, 0.3);">
+            <h3>🛠️ Product Setup & Support Desk</h3>
+            <p>Need assistance mounting this repository to your servers? Contact our core developer support desk.</p>
+            <a href="contact.html" class="btn btn-secondary" style="margin-top: 20px; border-color: var(--secondary);">
+                <span>Open Support Ticket</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Download Modal Dialog -->
+    <div class="modal-overlay" id="modal-product-pos">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <h3 style="color: var(--primary); margin-bottom: 20px; font-family: 'Orbitron', sans-serif;">Developer Download Form</h3>
+            <p style="color: #aaa; font-size: 0.9rem; margin-bottom: 25px;">Enter your details to receive your trial key and download link.</p>
+            <form>
+                <div class="form-group" style="text-align: left;">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required style="width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Developer Email</label>
+                    <input type="email" placeholder="Enter your email" required style="width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Company / Organization</label>
+                    <input type="text" placeholder="Enter your organization" required style="width: 100%; box-sizing: border-box;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    <span>Submit & Start Download</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-team">MUHAMMAD UMAIR & TEAM</div>
+        <p style="color: #aaa; margin-bottom: 20px; font-size: 1.1rem;">Professional • Affordable • Fast Development | Serving Global Clients</p>
+        <div class="social-links">
+            <a href="https://facebook.com/yourprofile" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/yourprofile" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/yourprofile" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/muhammadumairamir12-del" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="color: #666; font-size: 0.9rem; margin-top: 20px;">© 2026 Muhammad Umair & Team. All rights reserved. | Delivering Excellence Worldwide</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

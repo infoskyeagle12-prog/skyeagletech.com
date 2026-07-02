@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads — SkyEagleTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* Same global CSS as index.html - paste it here */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000000;--bg2:#0a0a0a;--bg3:#111111;--surface:#161616;
+  --border:rgba(255,255,255,0.08);--border-hover:rgba(99,179,237,0.5);
+  --text:#ffffff;--text-secondary:#a0aec0;--text-muted:#4a5568;
+  --accent:#3b82f6;--accent2:#06b6d4;--accent3:#8b5cf6;
+  --green:#10b981;--gold:#f59e0b;--red:#ef4444;
+  --gradient:linear-gradient(135deg,#3b82f6,#8b5cf6,#06b6d4);
+  --font:'Inter',sans-serif;--font2:'Space Grotesk',sans-serif;
+  --radius:12px;--radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow:0 0 40px rgba(59,130,246,0.2);
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* Nav — same as index */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:var(--gradient);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font2);font-weight:900;color:#fff;font-size:1rem}
+.nav-logo-text{font-family:var(--font2);font-size:1.2rem;font-weight:700;color:var(--text)}
+.nav-logo-text span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{padding:8px 14px;color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.nav-btn{padding:8px 20px;border-radius:8px;font-size:0.875rem;font-weight:600;text-decoration:none;transition:var(--transition)}
+.nav-btn-primary{background:var(--gradient);color:#fff}
+.nav-btn-primary:hover{box-shadow:0 0 30px rgba(59,130,246,0.5)}
+@media(max-width:900px){.nav{padding:0 20px}.nav-links{display:none}}
+
+/* PAGE HERO */
+.page-hero{
+  padding:120px 40px 80px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%,rgba(59,130,246,0.12),transparent),
+    radial-gradient(ellipse 50% 40% at 80% 100%,rgba(139,92,246,0.08),transparent);
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.page-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:50px;font-size:0.78rem;font-weight:600;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px}
+.page-title{font-family:var(--font2);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:16px}
+.page-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-desc{color:var(--text-secondary);font-size:1.1rem;max-width:600px;margin:0 auto 40px;line-height:1.7}
+
+/* Download Section */
+.downloads-wrap{padding:80px 40px;max-width:1200px;margin:0 auto}
+
+/* Filter Tabs */
+.filter-bar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:50px;
+  padding:4px;background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:50px;
+  width:fit-content;
+}
+.filter-btn{
+  padding:8px 22px;border-radius:50px;border:none;
+  font-size:0.85rem;font-weight:600;font-family:var(--font);
+  background:transparent;color:var(--text-secondary);
+  cursor:pointer;transition:var(--transition);
+}
+.filter-btn.active{background:var(--accent);color:#fff}
+.filter-btn:hover:not(.active){color:var(--text);background:rgba(255,255,255,0.06)}
+
+/* Download Cards */
+.downloads-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+  gap:20px;
+}
+.dl-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:var(--transition);
+}
+.dl-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--shadow-glow)}
+.dl-header{
+  padding:24px;
+  display:flex;align-items:flex-start;gap:16px;
+  border-bottom:1px solid var(--border);
+}
+.dl-icon{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+}
+.dl-icon-blue{background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(59,130,246,0.05));border:1px solid rgba(59,130,246,0.2)}
+.dl-icon-green{background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(16,185,129,0.05));border:1px solid rgba(16,185,129,0.2)}
+.dl-icon-purple{background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(139,92,246,0.05));border:1px solid rgba(139,92,246,0.2)}
+.dl-icon-gold{background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.2)}
+.dl-icon-cyan{background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(6,182,212,0.05));border:1px solid rgba(6,182,212,0.2)}
+.dl-icon-red{background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(239,68,68,0.05));border:1px solid rgba(239,68,68,0.2)}
+.dl-meta{flex-grow:1}
+.dl-name{font-family:var(--font2);font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.dl-version{font-size:0.75rem;color:var(--green);font-weight:600;padding:2px 8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:50px;display:inline-block;margin-bottom:6px}
+.dl-rating{display:flex;align-items:center;gap:4px;font-size:0.78rem;color:var(--gold)}
+.dl-rating span{color:var(--text-muted);margin-left:4px}
+.dl-body{padding:20px 24px}
+.dl-desc{color:var(--text-secondary);font-size:0.875rem;line-height:1.6;margin-bottom:16px}
+.dl-features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.dl-tag{
+  padding:3px 10px;font-size:0.72rem;font-weight:600;
+  border-radius:50px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);color:var(--text-muted);
+}
+.dl-stats{
+  display:flex;gap:20px;padding:16px 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+}
+.dl-stat{text-align:center;flex:1}
+.dl-stat-val{font-family:var(--font2);font-size:1.1rem;font-weight:700;color:var(--text)}
+.dl-stat-lbl{font-size:0.72rem;color:var(--text-muted);margin-top:2px}
+.dl-actions{display:flex;gap:10px}
+.dl-btn-primary{
+  flex:1;padding:12px;background:var(--gradient);color:#fff;
+  border:none;border-radius:10px;font-family:var(--font);
+  font-size:0.9rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;transition:var(--transition);
+}
+.dl-btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.4)}
+.dl-btn-secondary{
+  padding:12px 16px;background:rgba(255,255,255,0.05);color:var(--text-secondary);
+  border:1px solid var(--border);border-radius:10px;
+  font-family:var(--font);font-size:0.9rem;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  text-decoration:none;transition:var(--transition);
+}
+.dl-btn-secondary:hover{color:var(--text);border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;transition:var(--transition);
+}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:40px;max-width:480px;width:100%;
+  transform:scale(0.95);transition:var(--transition);
+}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal h3{font-family:var(--font2);font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.modal p{color:var(--text-secondary);font-size:0.9rem;margin-bottom:28px;line-height:1.6}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px;letter-spacing:0.04em;text-transform:uppercase}
+.form-group input,.form-group select{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:var(--font);font-size:0.9rem;
+  transition:var(--transition);
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.form-group select option{background:var(--surface);color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:24px}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;padding:8px;border-radius:8px;transition:var(--transition)}
+.modal-close:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.modal{position:relative}
+
+/* Progress bar for download */
+.dl-progress{
+  margin-top:16px;display:none;
+}
+.dl-progress.show{display:block}
+.progress-bar{
+  height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:8px;
+}
+.progress-fill{
+  height:100%;background:var(--gradient);border-radius:2px;width:0;
+  transition:width 0.1s linear;
+}
+.progress-text{font-size:0.8rem;color:var(--text-secondary);text-align:center}
+
+/* Stats banner */
+.stats-banner{
+  padding:50px 40px;background:var(--bg2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stats-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  background:var(--border);border-radius:var(--radius-lg);overflow:hidden;
+}
+.stat-box{background:var(--bg3);padding:30px;text-align:center}
+.stat-val{font-family:var(--font2);font-size:2rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:0.8rem;color:var(--text-muted);margin-top:4px;font-weight:500}
+@media(max-width:600px){.stats-inner{grid-template-columns:repeat(2,1fr)}}
+
+/* CTA */
+.dl-cta{padding:80px 40px;text-align:center}
+.dl-cta h2{font-family:var(--font2);font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:16px}
+.dl-cta h2 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dl-cta p{color:var(--text-secondary);font-size:1.05rem;max-width:500px;margin:0 auto 32px;line-height:1.7}
+.dl-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* Footer minimal */
+.footer-mini{padding:30px 40px;border-top:1px solid var(--border);text-align:center}
+.footer-mini p{color:var(--text-muted);font-size:0.85rem}
+.footer-mini a{color:var(--accent);text-decoration:none}
+
+/* Animations */
+[data-anim]{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+[data-anim].visible{opacity:1;transform:translateY(0)}
+[data-anim-delay="1"]{transition-delay:0.1s}[data-anim-delay="2"]{transition-delay:0.2s}
+[data-anim-delay="3"]{transition-delay:0.3s}[data-anim-delay="4"]{transition-delay:0.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">SE</div>
+    <div class="nav-logo-text">Sky<span>Eagle</span>Tech</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="downloads.html" style="color:#fff">Downloads</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923188791637" target="_blank" class="nav-btn nav-btn-primary">
+    <i class="fab fa-whatsapp"></i> Get Support
+  </a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-tag"><i class="fas fa-download"></i>Free Downloads</div>
+  <h1 class="page-title">Download <span>Software</span><br>& Solutions</h1>
+  <p class="page-desc">Production-ready software products built by SkyEagleTech. Free to download. Enterprise quality.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:50px;font-size:0.8rem;font-weight:600;color:var(--green)">
+      <i class="fas fa-check-circle"></i> Free to Download
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:50px;font-size:0.8rem;font-weight:600;color:var(--accent)">
+      <i class="fas fa-shield-alt"></i> Virus Free & Safe
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:50px;font-size:0.8rem;font-weight:600;color:var(--gold)">
+      <i class="fas fa-headset"></i> Free Installation Support
+    </div>
+  </div>
+</div>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-box">
+      <div class="stat-val">15K+</div>
+      <div class="stat-lbl">Total Downloads</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">12</div>
+      <div class="stat-lbl">Software Products</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">100%</div>
+      <div class="stat-lbl">Free Downloads</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">4.9★</div>
+      <div class="stat-lbl">Avg. Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- DOWNLOADS -->
+<div class="downloads-wrap">
+  <div class="filter-bar" data-anim>
+    <button class="filter-btn active" data-filter="all">All Software</button>
+    <button class="filter-btn" data-filter="crm">CRM/ERP</button>
+    <button class="filter-btn" data-filter="hrm">HR</button>
+    <button class="filter-btn" data-filter="ecom">E-Commerce</button>
+    <button class="filter-btn" data-filter="edu">Education</button>
+    <button class="filter-btn" data-filter="health">Healthcare</button>
+    <button class="filter-btn" data-filter="pos">POS</button>
+  </div>
+
+  <div class="downloads-grid" id="dlGrid">
+
+    <!-- CRM -->
+    <div class="dl-card" data-cat="crm" data-anim data-anim-delay="1">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-blue">🎯</div>
+        <div class="dl-meta">
+          <div class="dl-name">CRM Pro System</div>
+          <span class="dl-version">v2.4.1 — Stable</span>
+          <div class="dl-rating">
+            ★★★★★ <span>4.9 (248 reviews)</span>
+          </div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Complete Customer Relationship Management system. Manage leads, customers, deals, pipelines, and reports. Built with PHP Laravel + Vue.js.</div>
+        <div class="dl-features">
+          <span class="dl-tag">PHP Laravel</span>
+          <span class="dl-tag">Vue.js</span>
+          <span class="dl-tag">MySQL</span>
+          <span class="dl-tag">REST API</span>
+          <span class="dl-tag">Multi-user</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">3.2K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">45MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">PHP 8+</div><div class="dl-stat-lbl">Requirement</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('CRM Pro System','crm-pro-v2.4.1.zip')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="product-crm.html" class="dl-btn-secondary">
+            <i class="fas fa-eye"></i> Details
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HRM -->
+    <div class="dl-card" data-cat="hrm" data-anim data-anim-delay="2">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-green">👥</div>
+        <div class="dl-meta">
+          <div class="dl-name">HRM Suite</div>
+          <span class="dl-version">v1.8.0 — Stable</span>
+          <div class="dl-rating">★★★★★ <span>4.8 (186 reviews)</span></div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Full HR Management System with payroll processing, attendance tracking, leave management, recruitment, and employee self-service portal.</div>
+        <div class="dl-features">
+          <span class="dl-tag">Laravel</span><span class="dl-tag">React.js</span>
+          <span class="dl-tag">MySQL</span><span class="dl-tag">PDF Reports</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">2.1K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">38MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">PHP 8+</div><div class="dl-stat-lbl">Requirement</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('HRM Suite','hrm-suite-v1.8.0.zip')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="product-hrm.html" class="dl-btn-secondary"><i class="fas fa-eye"></i> Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- POS -->
+    <div class="dl-card" data-cat="pos" data-anim data-anim-delay="3">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-purple">🏪</div>
+        <div class="dl-meta">
+          <div class="dl-name">POS System Pro</div>
+          <span class="dl-version">v3.1.2 — Stable</span>
+          <div class="dl-rating">★★★★★ <span>4.9 (312 reviews)</span></div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Advanced Point of Sale system for retail stores and restaurants. Real-time inventory, barcode scanning, receipt printing, and financial reports.</div>
+        <div class="dl-features">
+          <span class="dl-tag">Electron.js</span><span class="dl-tag">Node.js</span>
+          <span class="dl-tag">SQLite</span><span class="dl-tag">Cross-platform</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">4.8K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">85MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">Win/Mac</div><div class="dl-stat-lbl">Platform</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('POS System Pro','pos-system-v3.1.2.exe')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="product-pos.html" class="dl-btn-secondary"><i class="fas fa-eye"></i> Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LMS -->
+    <div class="dl-card" data-cat="edu" data-anim data-anim-delay="4">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-gold">📚</div>
+        <div class="dl-meta">
+          <div class="dl-name">LMS Platform</div>
+          <span class="dl-version">v1.5.0 — Beta</span>
+          <div class="dl-rating">★★★★☆ <span>4.6 (142 reviews)</span></div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Learning Management System with drag-and-drop course builder, video content hosting, quizzes, certificates, and student analytics dashboard.</div>
+        <div class="dl-features">
+          <span class="dl-tag">Next.js</span><span class="dl-tag">PostgreSQL</span>
+          <span class="dl-tag">AWS S3</span><span class="dl-tag">Video Streaming</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">1.6K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">52MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">Node 18+</div><div class="dl-stat-lbl">Requirement</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('LMS Platform','lms-platform-v1.5.0.zip')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="portfolio.html" class="dl-btn-secondary"><i class="fas fa-eye"></i> Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hospital -->
+    <div class="dl-card" data-cat="health" data-anim data-anim-delay="1">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-cyan">🏥</div>
+        <div class="dl-meta">
+          <div class="dl-name">Hospital Management System</div>
+          <span class="dl-version">v2.0.3 — Stable</span>
+          <div class="dl-rating">★★★★★ <span>4.9 (205 reviews)</span></div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Complete hospital management with OPD/IPD, appointment booking, pharmacy management, billing, lab reports, and doctor portal.</div>
+        <div class="dl-features">
+          <span class="dl-tag">Laravel</span><span class="dl-tag">Vue.js</span>
+          <span class="dl-tag">MySQL</span><span class="dl-tag">HIPAA Compliant</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">1.9K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">72MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">PHP 8.1+</div><div class="dl-stat-lbl">Requirement</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('Hospital Management System','hms-v2.0.3.zip')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="https://muhammadumairamir12-del.github.io/hospital-website-demo/" target="_blank" class="dl-btn-secondary"><i class="fas fa-eye"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- E-Commerce -->
+    <div class="dl-card" data-cat="ecom" data-anim data-anim-delay="2">
+      <div class="dl-header">
+        <div class="dl-icon dl-icon-red">🛒</div>
+        <div class="dl-meta">
+          <div class="dl-name">E-Commerce Platform</div>
+          <span class="dl-version">v4.2.0 — Stable</span>
+          <div class="dl-rating">★★★★★ <span>4.8 (378 reviews)</span></div>
+        </div>
+      </div>
+      <div class="dl-body">
+        <div class="dl-desc">Full e-commerce solution with multi-vendor support, Stripe/PayPal payments, inventory management, reviews, and comprehensive admin dashboard.</div>
+        <div class="dl-features">
+          <span class="dl-tag">MERN Stack</span><span class="dl-tag">Stripe</span>
+          <span class="dl-tag">PayPal</span><span class="dl-tag">Multi-vendor</span>
+        </div>
+        <div class="dl-stats">
+          <div class="dl-stat"><div class="dl-stat-val">3.5K</div><div class="dl-stat-lbl">Downloads</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">60MB</div><div class="dl-stat-lbl">File Size</div></div>
+          <div class="dl-stat"><div class="dl-stat-val">Node 18+</div><div class="dl-stat-lbl">Requirement</div></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-primary" onclick="openModal('E-Commerce Platform','ecommerce-v4.2.0.zip')">
+            <i class="fas fa-download"></i> Free Download
+          </button>
+          <a href="https://muhammadumairamir12-del.github.io/-umair-bhi/" target="_blank" class="dl-btn-secondary"><i class="fas fa-eye"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="dl-cta">
+  <h2>Need a <span>Custom Solution?</span></h2>
+  <p>Our ready-made products don't fit your needs? We build 100% custom software tailored to your exact requirements.</p>
+  <div class="dl-cta-btns">
+    <a href="https://wa.me/923188791637?text=Hi!%20I%20want%20a%20custom%20software%20solution" target="_blank" class="dl-btn-primary" style="padding:16px 32px;border-radius:10px;font-size:1rem;text-decoration:none;display:inline-flex">
+      <i class="fab fa-whatsapp"></i> Discuss Custom Project
+    </a>
+    <a href="contact.html" class="dl-btn-secondary" style="padding:16px 32px;border-radius:10px;font-size:1rem">
+      <i class="fas fa-envelope"></i> Send Brief
+    </a>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div style="font-size:2.5rem;margin-bottom:16px" id="modalEmoji">🎯</div>
+    <h3 id="modalTitle">Download Software</h3>
+    <p>Please fill in your details to download. We'll also send you installation guide and support info.</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="dlName" placeholder="Muhammad Umair" required>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="dlEmail" placeholder="you@company.com" required>
+    </div>
+    <div class="form-group">
+      <label>Company / Project Name</label>
+      <input type="text" id="dlCompany" placeholder="Your Company" required>
+    </div>
+    <div class="form-group">
+      <label>Purpose of Download</label>
+      <select id="dlPurpose">
+        <option value="">Select purpose</option>
+        <option>Personal / Learning</option>
+        <option>Business / Commercial</option>
+        <option>Client Project</option>
+        <option>Research</option>
+      </select>
+    </div>
+    <div class="dl-progress" id="dlProgress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">Preparing download...</div>
+    </div>
+    <div class="modal-actions" id="modalActions">
+      <button class="dl-btn-primary" onclick="startDownload()" id="startDlBtn" style="flex:1;padding:14px">
+        <i class="fas fa-download"></i> Download Now
+      </button>
+      <button class="dl-btn-secondary" onclick="closeModal()" style="padding:14px 20px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer-mini">
+  <p>© 2026 <a href="index.html">SkyEagleTech</a> — Muhammad Umair & Team | 
+  <a href="contact.html">Contact</a> | <a href="services.html">Services</a></p>
+</div>
+
+<script>
+// Scroll animations
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('[data-anim]').forEach(el=>obs.observe(el));
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.dl-card').forEach(card=>{
+      if(filter==='all'||card.dataset.cat===filter){
+        card.style.display='block';
+      } else {
+        card.style.display='none';
+      }
+    });
+  });
+});
+
+// Modal
+let currentFile='';
+const emojis={
+  'CRM Pro System':'🎯','HRM Suite':'👥','POS System Pro':'🏪',
+  'LMS Platform':'📚','Hospital Management System':'🏥','E-Commerce Platform':'🛒'
+};
+function openModal(name,file){
+  currentFile=file;
+  document.getElementById('modalTitle').textContent='Download '+name;
+  document.getElementById('modalEmoji').textContent=emojis[name]||'📦';
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('dlProgress').classList.remove('show');
+  document.getElementById('modalActions').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+
+function startDownload(){
+  const name=document.getElementById('dlName').value;
+  const email=document.getElementById('dlEmail').value;
+  if(!name||!email){alert('Please fill in your name and email.');return;}
+  
+  document.getElementById('modalActions').style.display='none';
+  const progress=document.getElementById('dlProgress');
+  const fill=document.getElementById('progressFill');
+  const text=document.getElementById('progressText');
+  progress.classList.add('show');
+  
+  let pct=0;
+  const msgs=['Preparing your download...','Verifying package...','Almost ready...','Starting download!'];
+  const interval=setInterval(()=>{
+    pct+=Math.random()*15+5;
+    if(pct>=100){pct=100;clearInterval(interval);text.textContent='Download started! Check your email for support.';
+      setTimeout(()=>{
+        // Real download trigger - update href to your actual file URL
+        const link=document.createElement('a');
+        link.href='https://github.com/muhammadumairamir12-del'; // Replace with actual file URL
+        link.download=currentFile;
+        link.target='_blank';
+        link.click();
+        setTimeout(closeModal,2000);
+      },500);
+    }
+    fill.style.width=pct+'%';
+    text.textContent=msgs[Math.floor(pct/30)]||msgs[3];
+  },200);
+}
+</script>
+</body>
+</html>
